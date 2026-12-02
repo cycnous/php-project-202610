@@ -22,7 +22,7 @@ class ProductPhotoController extends Controller
     public function store(Request $req)
     {
         foreach ($req->file('photo') as $file) {
-            $fileName = ImageService::saveWithThumb($file, ProductPhoto::path, 300);
+            $fileName = ImageService::saveWithThumb($file, ProductPhoto::path, 300, 80);
             $photo = new ProductPhoto();
             $photo->productId = $req->productId;
             $photo->photo = $fileName;
@@ -39,12 +39,16 @@ class ProductPhotoController extends Controller
         $photo = ProductPhoto::find($req->id);
         if (is_file($folder . '/'. $photo->photo)) {
             // unlink:將檔案從硬碟中刪除
-            @
+            // @不顯示錯誤訊息
             unlink($folder . '/'. $photo->photo);
         }
 
+        if (is_file($folder . '/M/'. $photo->photo)) {
+            @unlink($folder . '/M/'. $photo->photo);
+        }
+
         if (is_file($folder . '/S/'. $photo->photo)) {
-            unlink($folder . '/S/'. $photo->photo);
+            @unlink($folder . '/S/'. $photo->photo);
         }
 
         $photo->delete();

@@ -18,6 +18,8 @@ class ProductController extends Controller
             $sql->where("typeId", $req->typeId);
         }
 
+        // SELECT * FROM product WHERE typeId = 1
+        // AND (productNo like '%xxx%' OR productName like '%xxx%' or title like '%xxx%')
         if (!empty($req->keyword))
         {
             $sql->where(function ($q) use ($req) {
@@ -31,5 +33,13 @@ class ProductController extends Controller
         $list = $sql->paginate(12)->withQueryString();
         $types = ProductType::get();
         return view('front.product.list', compact('list', 'types'));
+    }
+
+    public function detail(Request $req)
+    {
+        // findOrFail: 找不到時顯示404頁面
+        // with: 同時將類別, 標籤, 圖檔一併做查詢, 避免在網頁中每一筆資料要分別查詢類別, 標籤, 圖檔
+        $product = Product::with(['types', 'labels', 'photos'])->findOrFail($req->productId);
+        return view("front.product.detail", compact('product'));
     }
 }

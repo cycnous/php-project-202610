@@ -86,7 +86,9 @@ Route::get('milestone', [MileStone::class, 'list']);
 // AI大事記
 Route::get('ai', [AiMileStoneController::class, 'index']);
 Route::get('ai/word', [AiMileStoneController::class, 'word']);
-Route::get('/products', [ProductController::class, 'list']);
+// 因為網頁同時有get,post, 所以改成any 全都可以使用
+Route::any('/products/{typeId?}', [ProductController::class, 'list']);
+Route::get('/products/detail/{productId}', [ProductController::class, 'detail']);
 
 // Route::group(['prefix' => 'admin'], function(){
 //     Route::get('/', [AdminController::class, 'index']);

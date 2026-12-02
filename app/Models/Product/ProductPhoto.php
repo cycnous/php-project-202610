@@ -23,6 +23,12 @@ class ProductPhoto extends Model
         return '/' . self::path . '/' . $this->photo;
     }
 
+    // 中圖
+    public function middle()
+    {
+        return '/' . self::path . '/M/' . $this->photo;
+    }
+
     // 小圖
     public function small()
     {

@@ -93,7 +93,7 @@ class ImageService
     }
 
     // $width = 300: 如果傳進來為空, 則預設300, 有傳進來就按參數給
-    public static function saveWithThumb(UploadedFile $file, $folder, $width = 300)
+    public static function saveWithThumb(UploadedFile $file, $folder, $middle = 300, $small = 80)
     {
         /*
             strtolower: 將文字轉換為小寫
@@ -113,7 +113,14 @@ class ImageService
         // move: 將檔案由暫存資料夾搬移到指定資料夾
         $file->move($bigPath, $fileName);
 
+        // 增加中圖
+        $middlePath = public_path($folder . '/M');
         $thumbPath = public_path($folder . '/S');
+
+        if (!is_dir($middlePath)) {
+            mkdir($middlePath, 0755, true);
+        }
+
         if (!is_dir($thumbPath)) {
             /*
                 true: 如果上層資料夾不存在, 會在建立資料夾時, 同時建立上層資料夾, 
@@ -127,7 +134,8 @@ class ImageService
             mkdir($thumbPath, 0755, true);
         }
 
-        self::makeThumb($bigPath . '/' . $fileName, $thumbPath . '/' . $fileName, $width);
+        self::makeThumb($bigPath . '/' . $fileName, $middlePath . '/' . $fileName, $middle);
+        self::makeThumb($bigPath . '/' . $fileName, $thumbPath . '/' . $fileName, $small);
         return $fileName;
     }
 }

@@ -10,6 +10,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <!-- 全站唯一共用 CSS -->
     <link rel="stylesheet" href="/css/style.css" />
+
+    <script>
+        /* 加入購物車（示範） */
+        let cartCount = 0;
+
+        function addToCart(btn) {
+            updateCartBadge(++cartCount);
+            btn.classList.add('done');
+            btn.innerHTML = '<i class="fa fa-check"></i> 已加入';
+            setTimeout(() => {
+                btn.classList.remove('done');
+                btn.innerHTML = '<i class="fa fa-cart-plus"></i> 加入購物車';
+            }, 1500);
+            showToast('已加入購物車!')
+        }
+
+        /*
+            加入購物車
+            1. 要登入會員才可以
+                A. 未登入過
+                    a. 先跳轉到登入頁, 同時要記住剛才點了哪個產品及數量
+                    b. 登入後,將加入購物車的產品及數量寫入購物車資料表
+                    c. 跳轉回到原本的產品明細頁
+                B. 已登入過
+                    a. 將加入購物車的產品及數量寫入購物車資料表
+                    b. 如果購物車資料表沒有該會員, 該產品資料, 則新增一筆
+                    c. 如果購物車資料表有該會員, 該產品資料, 則將數量相加
+            2. 不用登入
+                A. 要將所有點選加入購物車的產品及數量寫入購物車資料表
+                B. 如果購物車資料表沒有該sessionid, 該產品資料, 則新增一筆
+                C. 如果購物車資料表有該sessionid, 該產品資料, 則將數量相加
+                D. 每次結帳時要另外填寫訂購人資料
+                E. 要考量有人用另開視窗, 或這另開頁籤, 如何處理商品及數量
+        */
+    </script>
 </head>
 
 <body class="page-home">
@@ -59,7 +94,7 @@
         <a href="cart.html" class="nav-cart">
             <i class="fa fa-shopping-cart"></i>
             <span>購物車</span>
-            <span class="cart-badge" id="cart-badge">3</span>
+            <span class="cart-badge" id="cart-badge">0</span>
         </a>
         <button class="nav-toggle" onclick="toggleNav()" aria-label="選單"><i class="fa fa-bars"></i></button>
     </nav>
@@ -135,19 +170,6 @@
             heroGo(heroIndex + dir);
         }
         heroGo(0);
-
-        /* 加入購物車（示範） */
-        let cartCount = 3;
-
-        function addToCart(btn) {
-            updateCartBadge(++cartCount);
-            btn.classList.add('done');
-            btn.innerHTML = '<i class="fa fa-check"></i> 已加入';
-            setTimeout(() => {
-                btn.classList.remove('done');
-                btn.innerHTML = '<i class="fa fa-cart-plus"></i> 加入購物車';
-            }, 1500);
-        }
     </script>
 </body>
 
