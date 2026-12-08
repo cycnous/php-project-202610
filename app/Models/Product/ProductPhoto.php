@@ -14,7 +14,7 @@ class ProductPhoto extends Model
 
     // 圖片可以放在 public(公開) 或 storage(私有)
     // storage 需要透過程式才能讀取, 路徑用 storage_path
-    const path = "product";
+    const path = "images/product";
 
     // 大圖
     // self::path : 是指上面的 const path = "product";
